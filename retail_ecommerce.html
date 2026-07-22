@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail & E-Commerce Recruitment | TopTalentIQ</title>
+<meta name="description" content="Specialist retail and e-commerce recruitment. We hire the operations, digital, and commercial talent that fast-moving retail businesses depend on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar.css">
+<style>
+  :root{
+    --cream: #EDEADC;
+    --cream-alt: #E4E0CE;
+    --paper: #FBFAF4;
+    --ink: #1C1B14;
+    --ink-soft: #4A4A3F;
+    --green: #17261B;
+    --green-2: #0F1B13;
+    --orange: #C98A4B;
+    --orange-soft: #DBA872;
+    --line: rgba(28,27,20,0.14);
+    --line-on-green: rgba(255,255,255,0.16);
+    --radius: 2px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+
+  h1,h2,h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  em, .accent{ font-style: italic; color: var(--orange); }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 28px;
+    height: 1px;
+    background: var(--orange);
+    display:inline-block;
+  }
+  .eyebrow.center{ justify-content:center; }
+  .eyebrow.on-green{ color: rgba(255,255,255,0.65); }
+  .eyebrow.on-green::before{ background: var(--orange-soft); }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  section{ padding: 100px 0; }
+  section.tight{ padding: 70px 0; }
+  section.alt{ background: var(--cream-alt); }
+  section.paper{ background: var(--paper); }
+
+  .section-head{ max-width: 640px; margin: 0 auto 56px; text-align:center; }
+  .section-head.left{ margin: 0 0 48px; text-align:left; max-width: 680px; }
+  .section-head h2{ font-size: clamp(28px, 3.4vw, 40px); line-height:1.15; }
+  .section-head p.intro{
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-top: 16px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    padding: 15px 26px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor:pointer;
+    transition: all .2s ease;
+    white-space: nowrap;
+  }
+  .btn svg{ width:14px; height:14px; transition: transform .2s ease; }
+  .btn:hover svg{ transform: translateX(3px); }
+  .btn-dark{ background: var(--green); color: var(--paper); }
+  .btn-dark:hover{ background: var(--green-2); box-shadow: inset 0 0 0 1px var(--orange); }
+  .btn-outline{ border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-outline:hover{ border-color: var(--orange); color: var(--orange); }
+  .btn-orange{ background: var(--orange); color: var(--green-2); }
+  .btn-orange:hover{ background: var(--orange-soft); }
+  .btn-ghost-on-green{ border-color: var(--line-on-green); color: var(--paper); background: transparent; }
+  .btn-ghost-on-green:hover{ border-color: var(--orange-soft); color: var(--orange-soft); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 90px 0 76px; text-align:center; }
+  .hero .eyebrow{ justify-content:center; }
+  .hero h1{
+    font-size: clamp(34px, 4.8vw, 56px);
+    line-height: 1.1;
+    margin: 0 auto 22px;
+    max-width: 20ch;
+  }
+  .hero p.lead{
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 auto 36px;
+  }
+  .hero-actions{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- CHALLENGE ---------- */
+  .challenge-grid{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items:start;
+  }
+  .challenge-grid h2{ font-size: clamp(28px, 3.2vw, 38px); line-height:1.18; }
+  .challenge-body p{
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+  }
+  .challenge-body p:last-child{ margin-bottom:0; }
+
+  /* ---------- FEATURE LIST (How we help / Why) ---------- */
+  .feature-list{ border-top: 1px solid var(--line); }
+  .feature-row{
+    display:flex;
+    align-items:flex-start;
+    gap: 26px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .feature-row .num{
+    flex:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--orange);
+    padding-top: 3px;
+    width: 28px;
+  }
+  .feature-row .feature-text{ flex:1; }
+  .feature-row h3{
+    display:inline;
+    font-size: 17.5px;
+    font-weight: 500;
+  }
+  .feature-row .desc{
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .feature-row .desc::before{ content:" — "; }
+  .feature-row .cap-link{
+    display:inline-block;
+    margin-left: 8px;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+  .feature-row .cap-link:hover{ color: var(--orange-soft); }
+
+  /* ---------- ROLES / TAGS ---------- */
+  .role-tags{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .role-tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+  }
+  section.alt .role-tag{ background: var(--cream); }
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .process-card{
+    background: var(--cream);
+    padding: 34px 28px;
+  }
+  .process-card .step-num{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--orange);
+    display:block;
+    margin-bottom: 18px;
+  }
+  .process-card h3{ font-size: 16.5px; margin-bottom: 10px; line-height:1.3; }
+  .process-card p{ font-size: 13.5px; color: var(--ink-soft); line-height:1.6; margin:0; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ max-width: 820px; margin: 0 auto; }
+  details.faq-item{
+    border-bottom: 1px solid var(--line);
+    padding: 6px 0;
+  }
+  details.faq-item summary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 20px;
+    padding: 20px 4px;
+    cursor:pointer;
+    list-style:none;
+    font-family:'Fraunces', serif;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  details.faq-item summary::-webkit-details-marker{ display:none; }
+  details.faq-item summary .plus{
+    flex:none;
+    width: 24px; height:24px;
+    border: 1px solid var(--orange);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--orange);
+    transition: transform .2s ease;
+  }
+  details.faq-item summary .plus svg{ width:11px; height:11px; }
+  details.faq-item[open] summary .plus{ transform: rotate(45deg); }
+  details.faq-item .faq-answer{
+    padding: 0 4px 22px;
+    font-size: 14.5px;
+    line-height:1.7;
+    color: var(--ink-soft);
+    max-width: 68ch;
+  }
+
+  /* ---------- CLOSING LINE ---------- */
+  .closing-line{
+    text-align:center;
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .closing-line p{
+    font-family:'Fraunces', serif;
+    font-size: clamp(19px, 2.2vw, 25px);
+    line-height:1.5;
+  }
+  .closing-line a{
+    color: var(--orange);
+    border-bottom: 1px solid var(--orange);
+    transition: color .2s ease;
+  }
+  .closing-line a:hover{ color: var(--orange-soft); border-color: var(--orange-soft); }
+
+  /* ---------- FOOTER (shared look) ---------- */
+  footer{ background: var(--green-2); color: rgba(255,255,255,0.6); padding: 70px 0 30px; }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--line-on-green);
+  }
+  .footer-grid .logo{ color: var(--paper); margin-bottom: 14px; }
+  .footer-grid p{ font-size: 13.5px; line-height:1.7; max-width: 32ch; }
+  .footer-col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 18px;
+  }
+  .footer-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .footer-col a{ font-size: 13.5px; transition: color .2s; }
+  .footer-col a:hover{ color: var(--orange-soft); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top: 26px;
+    font-size: 12.5px;
+    flex-wrap:wrap;
+    gap: 12px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .wrap{ padding: 0 24px; }
+    .challenge-grid{ grid-template-columns: 1fr; }
+    .process-grid{ grid-template-columns: repeat(2,1fr); }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px){
+    section{ padding: 64px 0; }
+    .process-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; }
+    .feature-row{ flex-direction:column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Retail &amp; E-Commerce</div>
+      <h1>Talent for retail that <em>moves as fast as you do</em></h1>
+      <p class="lead">Retail and e-commerce run on speed, scale, and the right people across stores, operations, and digital. We source commercial, operational, and technical talent that keeps fast-moving retail businesses ahead — and scale with your seasonal demand.</p>
+      <div class="hero-actions">
+        <a href="index.html#contact" class="btn btn-dark">Hire Talent
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="book_a_demo.html" class="btn btn-outline">Book a Consultation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE TALENT CHALLENGE -->
+  <section class="paper tight">
+    <div class="wrap challenge-grid">
+      <div>
+        <h2>Retail hiring has to be fast, flexible, and often seasonal.</h2>
+      </div>
+      <div class="challenge-body">
+        <p>Few sectors move as fast as retail. Demand spikes with seasons and campaigns, requiring rapid scaling of the workforce and back down again. Store and operational roles carry high turnover that needs constant, reliable filling. And e-commerce has transformed the sector, creating demand for digital, data, and technology talent that traditional retail recruiters aren't equipped to find.</p>
+        <p>The result is a dual challenge: high-volume, high-speed hiring for operational roles, and specialist sourcing for the digital and commercial talent driving modern retail. Meeting both takes a recruiter who can move at retail's pace and reach across its full spectrum of roles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOW WE HELP -->
+  <section id="how-we-help">
+    <div class="wrap">
+      <div class="section-head left">
+        <div class="eyebrow">How We Help</div>
+        <h2>Retail hiring, at retail speed.</h2>
+        <p class="intro">For retail and e-commerce, these solutions do most of the work.</p>
+      </div>
+      <div class="feature-list">
+        <div class="feature-row">
+          <span class="num">01</span>
+          <div class="feature-text"><h3>Permanent Staffing</h3><span class="desc">Commercial, operational, and digital roles hired for fit.</span><a href="permanent_staffing.html" class="cap-link">Explore →</a></div>
+        </div>
+        <div class="feature-row">
+          <span class="num">02</span>
+          <div class="feature-text"><h3>Contract &amp; Contingent Staffing</h3><span class="desc">Flexible workforce for seasonal peaks and campaigns.</span><a href="contract_staffing.html" class="cap-link">Explore →</a></div>
+        </div>
+        <div class="feature-row">
+          <span class="num">03</span>
+          <div class="feature-text"><h3>RPO</h3><span class="desc">Embedded teams for high-volume, high-speed retail hiring.</span><a href="rpo.html" class="cap-link">Explore →</a></div>
+        </div>
+        <div class="feature-row">
+          <span class="num">04</span>
+          <div class="feature-text"><h3>Executive Search</h3><span class="desc">Retail, commercial, and e-commerce leadership.</span><a href="executive_search.html" class="cap-link">Explore →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ROLES WE RECRUIT -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head left">
+        <div class="eyebrow">Coverage</div>
+        <h2>Across stores, operations, and digital.</h2>
+      </div>
+      <div class="role-tags">
+        <span class="role-tag">Store &amp; area management</span>
+        <span class="role-tag">Retail operations</span>
+        <span class="role-tag">E-commerce &amp; digital</span>
+        <span class="role-tag">Merchandising &amp; buying</span>
+        <span class="role-tag">Supply chain &amp; logistics</span>
+        <span class="role-tag">Marketing &amp; commercial</span>
+        <span class="role-tag">Data &amp; analytics</span>
+        <span class="role-tag">Retail leadership</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OUR APPROACH -->
+  <section class="paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow center">Methodology</div>
+        <h2>How we deliver retail talent.</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-card">
+          <span class="step-num">01</span>
+          <h3>Requirement Analysis</h3>
+          <p>Understanding the roles, volumes, and your timelines.</p>
+        </div>
+        <div class="process-card">
+          <span class="step-num">02</span>
+          <h3>Talent Mapping &amp; Sourcing</h3>
+          <p>Fast, multi-channel sourcing across the retail spectrum.</p>
+        </div>
+        <div class="process-card">
+          <span class="step-num">03</span>
+          <h3>Screening</h3>
+          <p>Evaluating capability, commercial awareness, and fit.</p>
+        </div>
+        <div class="process-card">
+          <span class="step-num">04</span>
+          <h3>Shortlist &amp; Interviews</h3>
+          <p>Qualified candidates, delivered at pace.</p>
+        </div>
+        <div class="process-card">
+          <span class="step-num">05</span>
+          <h3>Offer &amp; Onboarding</h3>
+          <p>Negotiation and onboarding support.</p>
+        </div>
+        <div class="process-card">
+          <span class="step-num">06</span>
+          <h3>Follow-Up</h3>
+          <p>Ensuring lasting success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow center">Frequently asked questions</div>
+        <h2>The questions retail employers ask us most.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Can you handle high-volume and seasonal hiring?
+            <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">Yes — it's a core strength. We scale hiring up for seasonal peaks and campaigns, and back down after, through contract staffing and RPO built for volume and speed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can you recruit for e-commerce and digital roles too?
+            <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">Yes. With our DashMindsIQ technology heritage, we reach the digital, data, and e-commerce talent driving modern retail — not just traditional store and operational roles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How quickly can you fill retail roles?
+            <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">Fast — retail's pace demands it. Our data-led sourcing is built for speed, and we'll give you realistic timelines for volume and specialist roles alike.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you handle both store and head-office hiring?
+            <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">Both — from store and operational roles through to commercial, digital, and leadership positions at head office.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CLOSING LINE -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="closing-line">
+        <p>Scaling your retail team? <a href="index.html#contact">Hire Talent</a> — or <a href="book_a_demo.html">Book a Consultation</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">TopTalent<span>IQ</span></div>
+        <p>The talent and HR solutions practice of DashMindsIQ — intelligence-led hiring for technology, finance, healthcare, and beyond.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="solutions.html">Our Solutions</a></li>
+          <li><a href="index.html#industries">Industries</a></li>
+          <li><a href="index.html#insights">Insights</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For You</h4>
+        <ul>
+          <li><a href="index.html#jobs">Browse Jobs</a></li>
+          <li><a href="index.html#contact">Hire Talent</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TopTalentIQ, a DashMindsIQ company. All rights reserved.</span>
+      <span>Powered by Intelligence.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="navbar.js"></script>
+</body>
+</html>
